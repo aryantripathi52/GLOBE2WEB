@@ -1,0 +1,44 @@
+{
+  "generatedAt": "2026-12-27",
+  "protocol": "AGENT_SKILLS.md",
+  "skillsDirectory": ".agents/skills",
+  "totalSkills": 31,
+  "skills": [
+    { "name": "accessibility", "category": "ui-ux", "repo": "addyosmani/web-quality-skills", "branch": "main", "path": "skills/accessibility", "starsAtInstall": 3374 },
+    { "name": "design-system", "category": "ui-ux", "repo": "nextlevelbuilder/ui-ux-pro-max-skill", "branch": "main", "path": ".claude/skills/design-system", "starsAtInstall": 172883 },
+    { "name": "emil-design-eng", "category": "ui-ux", "repo": "emilkowalski/skills", "branch": "main", "path": "skills/emil-design-eng", "starsAtInstall": 68410 },
+    { "name": "frontend-design", "category": "ui-ux", "repo": "anthropics/skills", "branch": "main", "path": "skills/frontend-design", "starsAtInstall": 212519 },
+    { "name": "impeccable", "category": "ui-ux", "repo": "pbakaus/impeccable", "branch": "main", "path": ".agents/skills/impeccable", "starsAtInstall": 131248 },
+    { "name": "ui-ux-pro-max", "category": "ui-ux", "repo": "nextlevelbuilder/ui-ux-pro-max-skill", "branch": "main", "path": ".claude/skills/ui-ux-pro-max", "starsAtInstall": 172883 },
+    { "name": "web-design-guidelines", "category": "ui-ux", "repo": "vercel-labs/agent-skills", "branch": "main", "path": "skills/web-design-guidelines", "starsAtInstall": 36397 },
+
+    { "name": "next-bundle-optimizer", "category": "frontend", "repo": "vercel/next.js", "branch": "canary", "path": "skills/next-bundle-optimizer", "starsAtInstall": 144093 },
+    { "name": "next-performance", "category": "frontend", "repo": "vercel/next.js", "branch": "canary", "path": "skills/next-performance", "starsAtInstall": 144093 },
+    { "name": "typescript-patterns", "category": "frontend", "repo": "affaan-m/ECC", "branch": "main", "path": "skills/typescript-patterns", "starsAtInstall": 329670 },
+    { "name": "vercel-composition-patterns", "category": "frontend", "repo": "vercel-labs/agent-skills", "branch": "main", "path": "skills/composition-patterns", "starsAtInstall": 36397 },
+    { "name": "vercel-react-best-practices", "category": "frontend", "repo": "vercel-labs/agent-skills", "branch": "main", "path": "skills/react-best-practices", "starsAtInstall": 36397 },
+
+    { "name": "api-design", "category": "backend-security", "repo": "affaan-m/ECC", "branch": "main", "path": "skills/api-design", "starsAtInstall": 329670 },
+    { "name": "fastapi-patterns", "category": "backend-security", "repo": "affaan-m/ECC", "branch": "main", "path": "skills/fastapi-patterns", "starsAtInstall": 329670 },
+    { "name": "prisma-patterns", "category": "backend-security", "repo": "affaan-m/ECC", "branch": "main", "path": "skills/prisma-patterns", "starsAtInstall": 329670 },
+    { "name": "security-audit", "category": "backend-security", "repo": "cloudflare/security-audit-skill", "branch": "main", "path": "skills/security-audit", "starsAtInstall": 90394 },
+    { "name": "supabase-postgres-best-practices", "category": "backend-security", "repo": "supabase/agent-skills", "branch": "main", "path": "skills/supabase-postgres-best-practices", "starsAtInstall": 3294 },
+    { "name": "web-perimeter-owasp-2025-audit", "category": "backend-security", "repo": "affaan-m/ECC", "branch": "main", "path": "skills/web-perimeter-owasp-2025-audit", "starsAtInstall": 329670 },
+
+    { "name": "core-web-vitals", "category": "cwv-performance", "repo": "addyosmani/web-quality-skills", "branch": "main", "path": "skills/core-web-vitals", "starsAtInstall": 3374 },
+    { "name": "fix-layout-shift", "category": "cwv-performance", "repo": "emilkowalski/skills", "branch": "main", "path": "skills/fix-layout-shift", "starsAtInstall": 68410 },
+    { "name": "performance", "category": "cwv-performance", "repo": "addyosmani/web-quality-skills", "branch": "main", "path": "skills/performance", "starsAtInstall": 3374 },
+
+    { "name": "seo", "category": "seo", "repo": "addyosmani/web-quality-skills", "branch": "main", "path": "skills/seo", "starsAtInstall": 3374 },
+    { "name": "seo-audit", "category": "seo", "repo": "AgriciDaniel/claude-seo", "branch": "main", "path": "skills/seo-audit", "starsAtInstall": 36986 },
+    { "name": "seo-schema", "category": "seo", "repo": "AgriciDaniel/claude-seo", "branch": "main", "path": "skills/seo-schema", "starsAtInstall": 36986 },
+    { "name": "seo-sitemap", "category": "seo", "repo": "AgriciDaniel/claude-seo", "branch": "main", "path": "skills/seo-sitemap", "starsAtInstall": 36986 },
+    { "name": "seo-technical", "category": "seo", "repo": "AgriciDaniel/claude-seo", "branch": "main", "path": "skills/seo-technical", "starsAtInstall": 36986 },
+    { "name": "site-architecture", "category": "seo", "repo": "coreyhaines31/marketingskills", "branch": "main", "path": "skills/site-architecture", "starsAtInstall": 68639 },
+
+    { "name": "analytics", "category": "analytics-verification", "repo": "coreyhaines31/marketingskills", "branch": "main", "path": "skills/analytics", "starsAtInstall": 68639 },
+    { "name": "verification-loop", "category": "analytics-verification", "repo": "affaan-m/ECC", "branch": "main", "path": "skills/verification-loop", "starsAtInstall": 329670 },
+    { "name": "web-quality-audit", "category": "analytics-verification", "repo": "addyosmani/web-quality-skills", "branch": "main", "path": "skills/web-quality-audit", "starsAtInstall": 3374 },
+    { "name": "webapp-testing", "category": "analytics-verification", "repo": "anthropics/skills", "branch": "main", "path": "skills/webapp-testing", "starsAtInstall": 212519 }
+  ]
+}
