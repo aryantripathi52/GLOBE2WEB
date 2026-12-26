@@ -31,7 +31,7 @@ export async function generateMetadata({
     rawTitle.length <= 60
       ? rawTitle
       : `${project.title} Case Study | ${SITE_CONFIG.brand}`;
-  const rawDesc = `${project.summary} Achieved ${project.metric} with custom Next.js engineering and UI/UX by ${SITE_CONFIG.brand}.`;
+  const rawDesc = `${project.summary} Achieved ${project.metric} with UI/UX Glow and Next.js Code by ${SITE_CONFIG.brand}.`;
   const description =
     rawDesc.length > 160 ? `${rawDesc.slice(0, 157).trimEnd()}...` : rawDesc;
 
@@ -148,7 +148,7 @@ export default async function CaseStudyPage({ params }: WorkPageProps) {
           ))}
         </div>
 
-        {/* Challenge → Architecture → Design System */}
+        {/* Challenge → Glow (Design) → Code (Architecture) → Results */}
         <div className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <section className="theme-surface rounded-[16px] border border-line bg-surface p-7 md:p-9">
             <p className="meta-mono mb-3 text-accent">01 / Challenge</p>
@@ -161,54 +161,54 @@ export default async function CaseStudyPage({ params }: WorkPageProps) {
           </section>
 
           <section className="theme-surface rounded-[16px] border border-line bg-surface p-7 md:p-9">
-            <p className="meta-mono mb-3 text-accent">02 / Architecture</p>
+            <p className="meta-mono mb-3 text-accent">02 / Glow (Design)</p>
             <h2 className="font-display text-2xl font-bold text-ink">
-              How we built it
+              Visual direction &amp; UX
             </h2>
-            <ul className="mt-4 space-y-3">
-              {project.architecture.map((line) => (
-                <li key={line} className="flex items-start gap-3 text-sm leading-relaxed text-ink">
-                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] bg-accent text-accent-ink">
-                    <Check className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
-                  </span>
-                  <span>{line}</span>
-                </li>
+            <p className="mt-4 text-base leading-relaxed text-ink-muted">
+              {project.glow}
+            </p>
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {project.tokens.map((t) => (
+                <div key={t.label} className="rounded-[8px] border border-line bg-bg p-2.5">
+                  <div
+                    className="mb-2 h-10 w-full rounded-[4px] border border-line"
+                    style={{ backgroundColor: t.hex }}
+                    aria-hidden="true"
+                  />
+                  <p className="text-xs font-semibold text-ink">{t.label}</p>
+                  <p className="meta-mono text-[10px] text-ink-subtle">{t.value}</p>
+                </div>
               ))}
-            </ul>
+            </div>
           </section>
         </div>
 
         <section className="theme-surface mt-6 rounded-[16px] border border-line bg-surface p-7 md:p-9">
-          <p className="meta-mono mb-3 text-accent">03 / Design System</p>
+          <p className="meta-mono mb-3 text-accent">03 / Code (Architecture)</p>
           <h2 className="font-display text-2xl font-bold text-ink">
-            Tokens & visual rules
+            Engineering &amp; performance foundations
           </h2>
-          <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-ink-muted">
-            {project.designSystem}
-          </p>
-          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {project.tokens.map((t) => (
-              <div key={t.label} className="rounded-[10px] border border-line bg-bg p-3">
-                <div
-                  className="mb-3 h-12 w-full rounded-[6px] border border-line"
-                  style={{ backgroundColor: t.hex }}
-                  aria-hidden="true"
-                />
-                <p className="text-sm font-semibold text-ink">{t.label}</p>
-                <p className="meta-mono text-ink-subtle">{t.value}</p>
-              </div>
+          <ul className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
+            {project.code.map((line) => (
+              <li key={line} className="flex items-start gap-3 text-sm leading-relaxed text-ink">
+                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] bg-accent text-accent-ink">
+                  <Check className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
+                </span>
+                <span>{line}</span>
+              </li>
             ))}
-          </div>
+          </ul>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <OpenInquiryButton className="group pressable inline-flex min-h-[48px] items-center gap-2 whitespace-nowrap rounded-[6px] bg-accent px-6 text-sm font-semibold text-accent-ink hover:opacity-90">
-              <span>Build something similar</span>
+              <span>Glow + Code a similar build</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" strokeWidth={2} aria-hidden="true" />
             </OpenInquiryButton>
             <Link
               href="/services"
               className="inline-flex min-h-[44px] items-center text-sm font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-accent"
             >
-              Explore our full service capabilities
+              Explore all Glode2Web services
             </Link>
           </div>
         </section>

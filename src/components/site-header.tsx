@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
+import { BrandWordmark } from "@/components/brand-wordmark";
 import { SITE_CONFIG } from "@/config/site";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useInquiry } from "@/components/inquiry-provider";
@@ -53,7 +54,7 @@ export function SiteHeader() {
           >
             <span className="absolute bottom-[3px] right-[3px] h-2 w-2 rounded-[2px] bg-accent" />
           </span>
-          <span>{SITE_CONFIG.brand}</span>
+          <BrandWordmark sizeClass="text-lg" />
         </Link>
 
         <div className="flex items-center gap-2 md:gap-5">

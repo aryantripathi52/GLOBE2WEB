@@ -8,9 +8,9 @@ import { FaqAccordion } from "@/components/faq-accordion";
 import { buildFaqSchema, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "GLOBE2WEB — Creative Web Design & Next.js Digital Agency",
+  title: "Glode2Web — Glow + Code Web Design & Engineering Studio",
   description:
-    "GLOBE2WEB designs and builds fast Next.js web platforms, UI/UX design systems, e-commerce sites, and technical SEO engineered to convert enterprise buyers.",
+    "Glode2Web blends radiant UI/UX design (Glow), clean Next.js engineering (Code), and high-speed technical SEO to launch websites built to convert.",
   path: "/",
 });
 

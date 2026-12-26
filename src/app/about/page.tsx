@@ -9,9 +9,9 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About GLOBE2WEB — Product Studio & Growth Engineering",
+  title: "About Glode2Web — Why Glow + Code Builds Better Web",
   description:
-    "Meet GLOBE2WEB, a senior web design and engineering studio combining sub-second speed, accessible design systems, and measurable conversion architecture.",
+    "Why Glode2Web unites radiant UI/UX design with clean Next.js engineering and technical SEO to deliver sub-second digital products that convert buyers.",
   path: "/about",
 });
 
@@ -21,9 +21,9 @@ export default function AboutPage() {
     "@graph": [
       {
         "@type": "AboutPage",
-        name: "About GLOBE2WEB",
+        name: "About Glode2Web",
         description:
-          "How GLOBE2WEB pairs creative web craft with sub-second Core Web Vitals and conversion architecture.",
+          "Why Glode2Web pairs radiant UI/UX design (Glow) with clean Next.js engineering (Code) and technical SEO.",
         url: absoluteUrl("/about"),
       },
       buildBreadcrumbSchema([

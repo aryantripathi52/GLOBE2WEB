@@ -13,8 +13,8 @@ export interface ProjectItem {
   tags: readonly string[];
   metric: string;
   challenge: string;
-  architecture: readonly string[];
-  designSystem: string;
+  glow: string;
+  code: readonly string[];
   tokens: readonly { label: string; value: string; hex: string }[];
   results: readonly { value: string; label: string }[];
 }
@@ -35,11 +35,13 @@ export interface FaqItem {
 }
 
 export const SITE_CONFIG = {
-  brand: "GLOBE2WEB",
-  legalName: "Globe2Web Studio",
-  tagline: "Speed, accuracy, personalization, and conversion — engineered as one.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://globe2web.studio",
-  email: "hello@globe2web.studio",
+  name: "Glode2Web",
+  brand: "Glode2Web",
+  legalName: "Glode2Web Studio",
+  tagline: "Glow. Code. Web.",
+  meaning: "Glow + Code → Web",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://glode2web.xyz",
+  email: "hello@glode2web.xyz",
   availability: {
     status: "Available for Q1 2027",
     slots: "2 flagship build slots open",
@@ -58,18 +60,18 @@ export const SITE_CONFIG = {
     { label: "Dribbble", href: "https://dribbble.com" },
   ],
   seo: {
-    title: "GLOBE2WEB — Flagship Creative Web & Digital Agency",
+    title: "Glode2Web — Glow + Code Web Design & Engineering Studio",
     description:
-      "Bespoke Next.js web platforms, UI/UX design systems, e-commerce storefronts, and Core Web Vitals engineering built for speed, accuracy, personalization, and conversion.",
-    ogImage: "/images/goadcy-og-preview.jpg",
+      "Glode2Web blends radiant UI/UX design (Glow), clean Next.js engineering (Code), and high-speed technical SEO to launch websites built to convert.",
+    ogImage: "/opengraph-image",
   },
   hero: {
-    eyebrow: "Creative Web & Digital Engineering",
-    headlineLines: ["GLOBE2WEB", "Websites built for", "speed & conversion."],
+    eyebrow: "Glow + Code → Web",
+    headlineLines: ["Radiant design.", "Clean code.", "Built to convert."],
     subcopy:
-      "We design and engineer flagship digital products combining sub-second accuracy, tailored personalization, and unmistakable craft.",
+      "Glode2Web merges editorial UI/UX (glow), strict Next.js engineering (code), and high-speed SEO to launch flagship websites that win buyers.",
     primaryCta: { label: "Start a Project", href: "#contact" },
-    secondaryCta: { label: "Explore Work", href: "#work" },
+    secondaryCta: { label: "View Work", href: "#work" },
   },
   projects: [
     {
@@ -80,7 +82,7 @@ export const SITE_CONFIG = {
       category: "Web Platforms",
       year: "2026",
       summary:
-        "Institutional treasury web platform rebuilt on Next.js App Router, doubling qualified CFO demos in six weeks.",
+        "Institutional treasury platform rebuilt on Next.js App Router, doubling qualified CFO demos in six weeks.",
       image: "/images/work-meridian.jpg",
       imageAlt: "Minimalist desktop display showing the Meridian Treasury web interface on pale limestone",
       width: 1600,
@@ -89,14 +91,13 @@ export const SITE_CONFIG = {
       metric: "2.1× Enterprise Pipeline",
       challenge:
         "Meridian operated a slow multi-domain legacy site averaging 6.4s load times, burying clear product outcomes from institutional buyers.",
-      architecture: [
+      glow: "Designed a razor-clear typographic token system with tabular financial numerals, calm editorial hierarchy, and WCAG AA contrast across both dark and warm-paper light modes.",
+      code: [
         "Unified six regional properties into a static-first Next.js 15 App Router monorepo",
         "Eliminated client request waterfalls using streaming React Server Components",
         "Wired structured JSON-LD Organization, Product, and Breadcrumb schemas",
         "Shipped automated edge AVIF image delivery under 1.0s global LCP",
       ],
-      designSystem:
-        "Precision typographic token hierarchy built for instant scannability, tabular financial figures, and full WCAG AA contrast in light and dark modes.",
       tokens: [
         { label: "Obsidian", value: "#0b0d10", hex: "#0b0d10" },
         { label: "Surface", value: "#14171c", hex: "#14171c" },
@@ -127,13 +128,12 @@ export const SITE_CONFIG = {
       metric: "3.9× Launch ROAS",
       challenge:
         "High-intent watch collectors abandoned mobile product pages when uncompressed hero galleries stalled on cellular connections.",
-      architecture: [
+      glow: "Art-directed a deep obsidian gallery aesthetic balanced by warm bone ink and coral/amber stock signals guiding attention straight to limited-edition checkout.",
+      code: [
         "Built progressive image preloading and optimistic cart state with zero layout shift",
         "Paired editorial product storytelling directly with one-tap Apple Pay checkout",
-        "Integrated personalized strap & dial configurator inside an isolated client leaf",
+        "Integrated personalized strap and dial configurator inside an isolated client leaf",
       ],
-      designSystem:
-        "Dark gallery obsidian balanced with warm bone ink and amber accent cues highlighting limited-edition availability.",
       tokens: [
         { label: "BG", value: "#0b0d10", hex: "#0b0d10" },
         { label: "Ink", value: "#f5f0e8", hex: "#f5f0e8" },
@@ -164,13 +164,12 @@ export const SITE_CONFIG = {
       metric: "3× Faster Shipping",
       challenge:
         "Four product squads maintained incompatible button styles, spacing rules, and contrast failures across marketing and app UI.",
-      architecture: [
+      glow: "Crafted a Swiss-inspired modular grid system with tactile surface hierarchy, sharp 1px hairlines, and crisp light/dark token parity across all touchpoints.",
+      code: [
         "Architected 3-tier semantic CSS tokens mapped 1-to-1 with Figma variables",
         "Built 38 keyboard-accessible React primitives with strict TypeScript props",
         "Documented responsive breakpoint rules and light/dark parity checks in CI",
       ],
-      designSystem:
-        "Swiss-inspired modular grids punctuated by tactile elevation and crisp 1px structural hairlines.",
       tokens: [
         { label: "Paper", value: "#f7f5f0", hex: "#f7f5f0" },
         { label: "Carbon", value: "#111317", hex: "#111317" },
@@ -201,13 +200,12 @@ export const SITE_CONFIG = {
       metric: "+184% Demo Bookings",
       challenge:
         "Acoustic precision feels abstract on flat template pages; Solaris wanted memorable motion without sacrificing 60fps mobile scroll.",
-      architecture: [
+      glow: "Balanced optical frosted minimalism with expansive negative space and choreographed compositor-only hover and scroll motion cues.",
+      code: [
         "Synced Lenis smooth scroll with GSAP ScrollTrigger pinned narratives",
         "Added graceful prefers-reduced-motion fallbacks preserving full readability",
         "Lazy-loaded visual distortion effects strictly on hover-capable viewports",
       ],
-      designSystem:
-        "Sculptural optical minimalism pairing wide negative space with fluid compositor-only transforms.",
       tokens: [
         { label: "BG", value: "#0b0d10", hex: "#0b0d10" },
         { label: "Surface", value: "#14171c", hex: "#14171c" },
@@ -238,13 +236,12 @@ export const SITE_CONFIG = {
       metric: "+260% Save-to-Cart",
       challenge:
         "Generic product grids failed to guide first-time skincare shoppers toward the right multi-step routine.",
-      architecture: [
+      glow: "Paired warm botanical obsidian photography with clear ritual storytelling and copper savings accents emphasizing curated routine bundles.",
+      code: [
         "Engineered a personalized 3-question routine builder mapping directly to bundles",
         "Reduced checkout steps from five screens to two validated steps",
         "Aligned landing page photography directly to top-performing social creative",
       ],
-      designSystem:
-        "Rich botanical obsidian aesthetic highlighted with warm copper accents for bundle savings and ritual badges.",
       tokens: [
         { label: "Basalt", value: "#0b0d10", hex: "#0b0d10" },
         { label: "Copper", value: "#c96b2b", hex: "#c96b2b" },
@@ -275,13 +272,12 @@ export const SITE_CONFIG = {
       metric: "3.4× Organic Traffic",
       challenge:
         "Duplicate URL templates, bloated scripts, and missing structured data kept Northline invisible on high-intent commercial queries.",
-      architecture: [
-        "Eliminated crawl loops and deployed dynamic sitemap.ts + robots.ts",
+      glow: "Structured calm editorial landing templates tuned for rapid executive scanning, clear internal linking paths, and immediate lead capture.",
+      code: [
+        "Eliminated crawl loops and deployed dynamic sitemap.ts and robots.ts",
         "Shipped JSON-LD graphs and localized semantic heading hierarchies",
         "Cut main-thread blocking script execution by 72% across 80+ landing pages",
       ],
-      designSystem:
-        "Structured editorial templates tuned for rapid scanning, clean internal linking, and immediate lead capture.",
       tokens: [
         { label: "Night", value: "#0b0d10", hex: "#0b0d10" },
         { label: "Card", value: "#14171c", hex: "#14171c" },
@@ -299,18 +295,20 @@ export const SITE_CONFIG = {
   services: [
     {
       index: "01",
-      title: "Web Design & UI/UX",
+      title: "UI/UX & Brand Glow",
       accentTag: "Figma · Editorial · Conversion",
       marqueeImage: "/images/work-kestrel.jpg",
-      summary: "Bespoke interfaces, design systems, and conversion journeys built to feel unmistakably yours.",
+      summary:
+        "Radiant interfaces, bespoke visual identities, and scalable design systems tuned to earn trust immediately.",
       href: "/work/kestrel-ui-system",
     },
     {
       index: "02",
-      title: "Full-Stack Development",
+      title: "Full-Stack Web Engineering",
       accentTag: "Next.js · React · TypeScript",
       marqueeImage: "/images/work-meridian.jpg",
-      summary: "Resilient App Router builds, clean APIs, headless CMS setups, and seamless third-party integrations.",
+      summary:
+        "Clean App Router architecture, strict TypeScript APIs, CMS pipelines, and effortless interactive builds.",
       href: "/work/meridian-treasury-platform",
     },
     {
@@ -318,7 +316,8 @@ export const SITE_CONFIG = {
       title: "Speed & Core Web Vitals",
       accentTag: "99+ Score · < 1.2s LCP · Zero CLS",
       marqueeImage: "/images/goadcy-promo-watch.jpg",
-      summary: "Sub-second engineering eliminating bundle bloat, layout shifts, and sluggish mobile rendering.",
+      summary:
+        "Sub-second engineering eliminating bundle bloat, layout shifts, and sluggish mobile rendering.",
       href: "/work/volta-commerce-flagship",
     },
     {
@@ -326,41 +325,43 @@ export const SITE_CONFIG = {
       title: "Technical SEO & Growth",
       accentTag: "Schema · Sitemaps · Ranking Hubs",
       marqueeImage: "/images/goadcy-og-preview.jpg",
-      summary: "Semantic HTML architecture, structured data graphs, and high-intent pages built to compound traffic.",
+      summary:
+        "Semantic HTML hierarchies, structured data graphs, and high-intent pages built to compound organic traffic.",
       href: "/work/northline-seo-architecture",
     },
     {
       index: "05",
-      title: "Brand & Motion Systems",
-      accentTag: "WebGL · GSAP · Interactive Craft",
+      title: "Ongoing Maintenance & Retainers",
+      accentTag: "Sprints · Audits · Priority Care",
       marqueeImage: "/images/work-solaris.jpg",
-      summary: "Cohesive visual identities, fluid Lenis/GSAP scroll choreography, and tactile WebGL hero moments.",
+      summary:
+        "Dedicated post-launch care covering landing page drops, conversion tests, dependency patches, and speed checks.",
       href: "/work/solaris-audio-experience",
     },
   ] satisfies readonly ServiceRow[],
   about: {
-    eyebrow: "About GLOBE2WEB",
-    pinnedHeadline: "Built like a product studio. Tuned like a growth team.",
+    eyebrow: "Glow + Code → Web",
+    pinnedHeadline: "Why Glode2Web — Glow + Code",
     milestones: [
       {
         index: "01",
-        title: "Speed as a brand signature",
-        copy: "Visitors decide whether they trust your company inside the first second. Every GLOBE2WEB build ships with strict Lighthouse budgets, AVIF media pipelines, and zero decorative bloat.",
+        title: "Glow: design that commands attention",
+        copy: "Visitors decide whether they trust your brand in less than a second. We craft luminous typography, balanced negative space, and tactile WebGL/ripple moments that never feel templated.",
       },
       {
         index: "02",
-        title: "Accuracy & structural clarity",
-        copy: "From clean semantic landmarks and WCAG AA contrast in both light and dark modes to Zod-validated forms and strict TypeScript, nothing ships half-wired.",
+        title: "Code: engineering built to outlast trends",
+        copy: "From clean Server Components and strict TypeScript to Zod-validated inquiry routes and accessible keyboard flows, every line under the surface matches the craft on top.",
       },
       {
         index: "03",
-        title: "Personalization without templates",
-        copy: "No recycled SaaS card walls or off-the-shelf themes. Every shader, typography scale, ripple interaction, and content block is tuned directly to your product and audience.",
+        title: "Speed & Core Web Vitals by default",
+        copy: "Heavy animations should never stall a phone. We isolate client interactivity, ship AVIF media via next/image, and keep motion GPU-accelerated with reduced-motion parity.",
       },
       {
         index: "04",
-        title: "Conversion built into the grid",
-        copy: "Motion draws the eye; clarity closes the deal. We architect flat navigation, grounded proof, and frictionless inquiry flows so your flagship earns measurable revenue.",
+        title: "Built to rank and convert from day one",
+        copy: "Every Glode2Web launch includes clean canonical URLs, JSON-LD structured data, dynamic sitemaps, and clear conversion paths — turning organic discovery into booked pipeline.",
       },
     ],
   },
@@ -372,12 +373,12 @@ export const SITE_CONFIG = {
       { value: "4.9/5", label: "Client Rating" },
     ],
     featuredQuote: {
-      text: "GLOBE2WEB nailed the rare balance: tactile, unforgettable design craft on the surface and spotless 99+ Lighthouse engineering underneath. Demo bookings doubled inside a month.",
+      text: "Glode2Web nails the rare balance: radiant, unforgettable design craft on the surface and spotless 99+ Lighthouse code underneath. Demo bookings doubled inside a month.",
       author: "Elena Lindholm",
       role: "Chief Product Officer, Meridian Financial",
     },
     secondaryQuote: {
-      text: "Zero template feel, lightning-fast mobile checkout, and our smoothest engineering handoff to date.",
+      text: "Zero template feel, instant mobile checkout, and our smoothest engineering handoff to date.",
       author: "Daniel Kowalski",
       role: "Co-Founder, Volta Watches",
     },
@@ -397,33 +398,33 @@ export const SITE_CONFIG = {
   faq: [
     {
       id: "pricing",
-      question: "How does GLOBE2WEB price flagship website projects?",
+      question: "How does Glode2Web price flagship website projects?",
       answer:
-        "Focused landing page and speed sprints start around $8k–$15k. Full custom multi-page Next.js platforms with bespoke motion, design systems, and technical SEO typically range from $22k–$65k based on scope and integrations.",
+        "Focused landing page and speed sprints start around $8k–$15k. Custom multi-page Next.js platforms with bespoke UI/UX glow, WebGL/GSAP motion, and technical SEO typically range from $22k–$65k based on scope.",
     },
     {
       id: "timeline",
       question: "What is a typical timeline from kickoff to launch?",
       answer:
-        "Sprint builds ship in 3–4 weeks. Complete flagship agencies, SaaS marketing sites, and e-commerce builds generally launch within 6–10 weeks with weekly live staging previews.",
+        "Sprint builds ship in 3–4 weeks. Complete flagship agencies, SaaS platforms, and e-commerce builds generally launch within 6–10 weeks with weekly live staging previews.",
     },
     {
       id: "redesigns",
       question: "Can you redesign our existing site without losing SEO rankings?",
       answer:
-        "Yes. We map every legacy URL, implement exact 301 redirects, preserve or improve semantic heading structures, and upgrade Core Web Vitals and Schema.org graphs prior to switching DNS.",
+        "Yes. We map every legacy URL, implement exact 301 redirects, preserve or strengthen semantic heading hierarchies, and upgrade Core Web Vitals and Schema.org graphs before DNS cutover.",
     },
     {
       id: "seo",
       question: "Is technical SEO and performance optimization included?",
       answer:
-        "Every build includes dynamic generateMetadata, Open Graph social cards, sitemap.ts, robots.ts, Organization/WebSite JSON-LD, AVIF image optimization, and verification checks targeting 90+ across all Lighthouse categories.",
+        "Every build ships with unique per-route metadata, 1200×630 Open Graph preview images, sitemap.ts, robots.ts, Organization/WebSite/FAQPage JSON-LD, AVIF images, and checks targeting 90+ across all Lighthouse scores.",
     },
     {
       id: "support",
-      question: "Do you offer post-launch support and iteration retainers?",
+      question: "Do you offer post-launch care and ongoing retainers?",
       answer:
-        "Yes. Most partners continue on a flexible monthly retainer covering new landing pages, A/B conversion tests, dependency updates, performance monitoring, and ongoing creative polish.",
+        "Yes. Most clients continue on a flexible monthly retainer covering new landing pages, conversion tests, dependency updates, uptime and Core Web Vitals monitoring, and continuous UI polish.",
     },
   ] satisfies readonly FaqItem[],
 } as const;

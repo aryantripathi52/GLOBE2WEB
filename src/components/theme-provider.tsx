@@ -8,7 +8,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       attribute="class"
       defaultTheme="dark"
       enableSystem={false}
-      storageKey="globe2web-theme"
+      storageKey="glode2web-theme"
     >
       {children}
     </NextThemesProvider>

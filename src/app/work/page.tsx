@@ -9,9 +9,9 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Selected Work & Web Case Studies | GLOBE2WEB Studio",
+  title: "Selected Work & Web Case Studies | Glode2Web Studio",
   description:
-    "Explore flagship Next.js web platforms, luxury e-commerce storefronts, design systems, and technical SEO launches engineered by GLOBE2WEB for real revenue.",
+    "Explore Glode2Web case studies combining radiant UI/UX, fast Next.js web engineering, e-commerce conversion, and technical SEO built for real growth.",
   path: "/work",
 });
 
@@ -21,7 +21,7 @@ export default function WorkPage() {
     "@graph": [
       {
         "@type": "CollectionPage",
-        name: "GLOBE2WEB Selected Work",
+        name: "Glode2Web Selected Work",
         description:
           "Portfolio of Next.js web platforms, UI/UX systems, e-commerce storefronts, and SEO case studies.",
         url: absoluteUrl("/work"),

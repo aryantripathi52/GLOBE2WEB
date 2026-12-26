@@ -61,7 +61,7 @@ export function ContactDrawer() {
       setEmail("");
       setScope("");
     } catch {
-      setError("Network error. Email hello@globe2web.studio directly.");
+      setError("Network error. Email hello@glode2web.xyz directly.");
     } finally {
       setSubmitting(false);
     }

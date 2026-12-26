@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
-import { SITE_CONFIG } from "@/config/site";
 
-export const alt = `${SITE_CONFIG.brand} — Creative Web Design & Next.js Digital Agency`;
+export const alt = "Glode2Web — Glow + Code Web Design & Engineering Studio";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -21,7 +20,7 @@ export default function OpenGraphImage() {
           position: "relative",
         }}
       >
-        {/* Subtle coral/amber horizon accent */}
+        {/* Subtle coral/amber glow */}
         <div
           style={{
             position: "absolute",
@@ -35,7 +34,7 @@ export default function OpenGraphImage() {
           }}
         />
 
-        {/* Header */}
+        {/* Styled Wordmark */}
         <div
           style={{
             display: "flex",
@@ -44,49 +43,20 @@ export default function OpenGraphImage() {
             position: "relative",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <div
-              style={{
-                width: 34,
-                height: 34,
-                borderRadius: 6,
-                background: "#f5f0e8",
-                position: "relative",
-                display: "flex",
-              }}
-            >
-              <div
-                style={{
-                  position: "absolute",
-                  right: 5,
-                  bottom: 5,
-                  width: 12,
-                  height: 12,
-                  borderRadius: 3,
-                  background: "#e8985a",
-                }}
-              />
-            </div>
-            <span
-              style={{
-                fontSize: 28,
-                fontWeight: 700,
-                letterSpacing: "-0.03em",
-                color: "#f5f0e8",
-              }}
-            >
-              {SITE_CONFIG.brand}
-            </span>
+          <div style={{ display: "flex", alignItems: "baseline", fontSize: 34, letterSpacing: "-0.03em" }}>
+            <span style={{ fontWeight: 700, color: "#f5f0e8" }}>GLO</span>
+            <span style={{ fontWeight: 700, color: "#e8985a" }}>DE</span>
+            <span style={{ fontWeight: 500, color: "#d8d3cb" }}>2WEB</span>
           </div>
           <span
             style={{
               fontSize: 18,
-              fontWeight: 500,
+              fontWeight: 600,
               letterSpacing: "0.08em",
               color: "#e8985a",
             }}
           >
-            CREATIVE WEB & ENGINEERING
+            GLOW + CODE → WEB
           </span>
         </div>
 
@@ -111,8 +81,8 @@ export default function OpenGraphImage() {
               flexDirection: "column",
             }}
           >
-            <span>Websites built for</span>
-            <span style={{ color: "#e8985a" }}>speed &amp; conversion.</span>
+            <span>Radiant design.</span>
+            <span style={{ color: "#e8985a" }}>Clean code. Fast web.</span>
           </div>
           <p
             style={{
@@ -122,7 +92,7 @@ export default function OpenGraphImage() {
               margin: 0,
             }}
           >
-            Next.js platforms, UI/UX design systems, Core Web Vitals &amp; technical SEO.
+            UI/UX design systems, Next.js engineering &amp; high-speed technical SEO.
           </p>
         </div>
 
@@ -140,7 +110,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>99+ Lighthouse Avg  ·  &lt; 1.2s LCP  ·  24+ Launches</span>
-          <span style={{ color: "#e8985a", fontWeight: 600 }}>globe2web.studio</span>
+          <span style={{ color: "#e8985a", fontWeight: 600 }}>glode2web.xyz</span>
         </div>
       </div>
     ),

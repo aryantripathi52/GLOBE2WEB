@@ -10,9 +10,9 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Start a Project — Book a Discovery Call | GLOBE2WEB",
+  title: "Start a Project — Book a Discovery Call | Glode2Web",
   description:
-    "Send your project brief to GLOBE2WEB for custom Next.js development, UI/UX redesigns, speed tuning, or technical SEO. Senior partners reply in 24 hours.",
+    "Send your website brief to Glode2Web (hello@glode2web.xyz) for radiant UI/UX, clean Next.js code, speed tuning, or SEO. Senior partners reply in 24h.",
   path: "/contact",
 });
 
@@ -22,7 +22,7 @@ export default function ContactPage() {
     "@graph": [
       {
         "@type": "ContactPage",
-        name: "Contact GLOBE2WEB",
+        name: "Contact Glode2Web",
         url: absoluteUrl("/contact"),
       },
       buildBreadcrumbSchema([

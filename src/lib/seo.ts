@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/config/site";
 
 export function getSiteUrl(): string {
-  const raw = (process.env.NEXT_PUBLIC_SITE_URL || SITE_CONFIG.url || "https://globe2web.studio").trim();
+  const raw = (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    SITE_CONFIG.url ||
+    "https://glode2web.xyz"
+  ).trim();
   const normalized = raw.replace(/\/+$/, "");
   if (normalized.startsWith("http://") && !normalized.includes("localhost")) {
     return normalized.replace(/^http:\/\//, "https://");
@@ -31,7 +35,7 @@ export function buildPageMetadata({
   path,
   type = "website",
   image = "/opengraph-image",
-  imageAlt = `${SITE_CONFIG.brand} — Creative Web & Digital Agency`,
+  imageAlt = "Glode2Web — Glow + Code Web Design & Engineering Studio",
 }: PageMetaOptions): Metadata {
   const canonical = path.startsWith("/") ? path : `/${path}`;
   const fullUrl = absoluteUrl(canonical);

@@ -10,9 +10,9 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Web Design, Next.js Dev & Technical SEO | GLOBE2WEB",
+  title: "UI/UX Glow, Full-Stack Code & SEO | Glode2Web Studio",
   description:
-    "Explore GLOBE2WEB services: bespoke UI/UX design systems, full-stack Next.js engineering, Core Web Vitals optimization, technical SEO, and motion systems.",
+    "Discover Glode2Web services: UI/UX & Brand Glow, Full-Stack Web Engineering, Core Web Vitals optimization, Technical SEO, and ongoing care retainers.",
   path: "/services",
 });
 

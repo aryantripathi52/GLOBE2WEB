@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUp, Check, Copy } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { OpenInquiryButton } from "@/components/inquiry-provider";
+import { BrandWordmark } from "@/components/brand-wordmark";
 
 export function StickyFooter() {
   const footerRef = useRef<HTMLElement>(null);
@@ -55,9 +56,12 @@ export function StickyFooter() {
               <p className="meta-mono mb-4 text-accent">
                 {SITE_CONFIG.availability.status} · {SITE_CONFIG.availability.slots}
               </p>
-              <h2 className="font-display-tight text-[clamp(2.75rem,7.5vw,6.5rem)] font-bold text-ink">
-                Build with {SITE_CONFIG.brand}
+              <h2 className="font-display-tight text-[clamp(2.75rem,7vw,6.25rem)] font-bold text-ink">
+                Glow + Code Your Next Site
               </h2>
+              <div className="mt-4">
+                <BrandWordmark sizeClass="text-xl" />
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">

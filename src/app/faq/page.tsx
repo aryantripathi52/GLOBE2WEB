@@ -8,9 +8,9 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "FAQ — Pricing, Timelines, Redesigns & SEO | GLOBE2WEB",
+  title: "FAQ — Pricing, Timelines, Redesigns & SEO | Glode2Web",
   description:
-    "Straight answers on GLOBE2WEB pricing, project timelines, SEO-safe redesign migrations, Core Web Vitals targets, and ongoing post-launch support options.",
+    "Clear answers on Glode2Web project pricing, launch timelines, SEO-safe redesigns, Core Web Vitals targets, and ongoing post-launch website care plans.",
   path: "/faq",
 });
 
