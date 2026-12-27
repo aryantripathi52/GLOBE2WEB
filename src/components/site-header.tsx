@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { BrandWordmark } from "@/components/brand-wordmark";
@@ -48,11 +49,15 @@ export function SiteHeader() {
           href="/"
           className="inline-flex min-h-[44px] shrink-0 items-center gap-2.5 whitespace-nowrap font-display text-lg font-bold tracking-[-0.03em] text-ink"
         >
-          <span
-            className="relative inline-block h-5 w-5 shrink-0 rounded-[4px] bg-ink"
-            aria-hidden="true"
-          >
-            <span className="absolute bottom-[3px] right-[3px] h-2 w-2 rounded-[2px] bg-accent" />
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line bg-white p-[1px]">
+            <Image
+              src={SITE_CONFIG.logo}
+              alt="Glode2Web circular globe emblem logo"
+              width={36}
+              height={36}
+              priority
+              className="h-full w-full rounded-full object-cover"
+            />
           </span>
           <BrandWordmark sizeClass="text-lg" />
         </Link>

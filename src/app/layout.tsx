@@ -66,7 +66,7 @@ const organizationSchema = {
       url: absoluteUrl("/"),
       email: SITE_CONFIG.email,
       description: SITE_CONFIG.seo.description,
-      logo: absoluteUrl("/icon.svg"),
+      logo: absoluteUrl(SITE_CONFIG.logo),
       image: absoluteUrl("/opengraph-image"),
       sameAs: SITE_CONFIG.socials.map((s) => s.href),
     },

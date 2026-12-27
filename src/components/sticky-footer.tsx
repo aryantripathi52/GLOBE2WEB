@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ArrowUp, Check, Copy } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { OpenInquiryButton } from "@/components/inquiry-provider";
@@ -59,7 +60,16 @@ export function StickyFooter() {
               <h2 className="font-display-tight text-[clamp(2.75rem,7vw,6.25rem)] font-bold text-ink">
                 Glow + Code Your Next Site
               </h2>
-              <div className="mt-4">
+              <div className="mt-5 flex items-center gap-3">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line bg-white p-[2px]">
+                  <Image
+                    src={SITE_CONFIG.logo}
+                    alt="Glode2Web circular globe emblem logo"
+                    width={44}
+                    height={44}
+                    className="h-full w-full rounded-full object-cover"
+                  />
+                </span>
                 <BrandWordmark sizeClass="text-xl" />
               </div>
             </div>

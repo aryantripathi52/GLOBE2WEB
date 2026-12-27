@@ -42,6 +42,9 @@ export const SITE_CONFIG = {
   meaning: "Glow + Code → Web",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://glode2web.xyz",
   email: "hello@glode2web.xyz",
+  instagram: "@glode2web",
+  instagramUrl: "https://instagram.com/glode2web",
+  logo: "/images/glode2web-logo.jpg",
   availability: {
     status: "Available for Q1 2027",
     slots: "2 flagship build slots open",
@@ -54,6 +57,7 @@ export const SITE_CONFIG = {
     { label: "FAQ", href: "/faq" },
   ],
   socials: [
+    { label: "Instagram", href: "https://instagram.com/glode2web" },
     { label: "X / Twitter", href: "https://x.com" },
     { label: "GitHub", href: "https://github.com" },
     { label: "LinkedIn", href: "https://linkedin.com" },

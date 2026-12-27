@@ -87,6 +87,14 @@ export default function ContactPage() {
           >
             Email {SITE_CONFIG.email}
           </a>
+          <a
+            href={SITE_CONFIG.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pressable inline-flex min-h-[52px] items-center whitespace-nowrap rounded-[6px] border border-line-strong bg-surface px-6 text-sm font-medium text-ink hover:border-accent"
+          >
+            Instagram {SITE_CONFIG.instagram}
+          </a>
         </div>
       </section>
     </div>
