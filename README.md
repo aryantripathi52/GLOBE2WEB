@@ -75,9 +75,9 @@ Copy `.env.example` to `.env.local` and configure optional production variables:
 
 ```env
 NEXT_PUBLIC_SITE_URL=https://glode2web.xyz
-NEXT_PUBLIC_GA_MEASUREMENT_ID=
+NEXT_PUBLIC_GA_ID=
 NEXT_PUBLIC_GSC_VERIFICATION=
-NEXT_PUBLIC_CLARITY_PROJECT_ID=
+NEXT_PUBLIC_CLARITY_ID=
 ```
 
 ---
@@ -141,7 +141,7 @@ A full snapshot of the previous **Goadcy** site (`src/`, `public/`, config files
 
 Deploy directly to **Vercel** (recommended for Next.js 15 App Router):
 1. Push the repository to GitHub.
-2. Import into Vercel and add your environment variables (`NEXT_PUBLIC_SITE_URL`, optional `NEXT_PUBLIC_GSC_VERIFICATION`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_CLARITY_PROJECT_ID`).
+2. Import into Vercel and add your environment variables (`NEXT_PUBLIC_SITE_URL`, optional `NEXT_PUBLIC_GSC_VERIFICATION`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_CLARITY_ID`).
 3. Verify your domain and submit `https://<your-domain>/sitemap.xml` in **Google Search Console**.
 
 ---
