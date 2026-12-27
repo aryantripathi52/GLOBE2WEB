@@ -205,12 +205,12 @@ export function ContactDrawer() {
                 </fieldset>
                 <div>
                   <label htmlFor="d-scope" className="mb-1.5 block text-sm font-medium text-ink">
-                    Project scope
+                    Project scope{" "}
+                    <span className="font-normal text-ink-subtle">(optional)</span>
                   </label>
                   <textarea
                     id="d-scope"
                     rows={4}
-                    required
                     value={scope}
                     onChange={(e) => setScope(e.target.value)}
                     placeholder="Share your target launch date, goals, and existing site URL."

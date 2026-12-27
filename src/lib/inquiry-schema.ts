@@ -1,12 +1,11 @@
 import { z } from "zod";
 
 export const SERVICE_OPTIONS = [
-  "Product Promos & 3D Motion",
-  "Reels & IG Management",
-  "Web Design & UI/UX",
-  "Web Development (Next.js)",
-  "SEO & Paid Growth",
-  "Full-Stack Agency Retainer",
+  "UI/UX & Brand Glow",
+  "Full-Stack Web Engineering",
+  "Speed & Core Web Vitals",
+  "Technical SEO & Growth",
+  "Ongoing Maintenance & Retainers",
 ] as const;
 
 export const BUDGET_OPTIONS = [
@@ -34,8 +33,9 @@ export const inquirySchema = z.object({
   scope: z
     .string()
     .trim()
-    .min(10, "Share a quick note about your campaign or site goals.")
-    .max(2000, "Project notes must be 2,000 characters or fewer."),
+    .max(2000, "Project notes must be 2,000 characters or fewer.")
+    .optional()
+    .default(""),
 });
 
 export type InquiryInput = z.infer<typeof inquirySchema>;
