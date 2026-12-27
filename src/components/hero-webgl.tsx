@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useTheme } from "next-themes";
 import gsap from "gsap";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
@@ -265,8 +266,9 @@ export function HeroWebGL() {
       ) : null}
 
       <div className="agency-container relative z-10 w-full">
-        <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-8">
+        <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Left: Eyebrow + Oversized Headline */}
+          <div className="lg:col-span-7">
             <p className="hero-stagger meta-mono mb-6 flex items-center gap-2.5 text-ink-muted">
               <span
                 className="h-2 w-2 rounded-full bg-accent"
@@ -274,20 +276,17 @@ export function HeroWebGL() {
               />
               <span>{SITE_CONFIG.hero.eyebrow}</span>
             </p>
-            <h1 className="hero-stagger font-display-tight text-[clamp(3rem,8.5vw,7.5rem)] font-bold text-ink">
+            <h1 className="hero-stagger font-display-tight text-[clamp(3rem,7.2vw,6.75rem)] font-bold text-ink">
               <span className="block">{SITE_CONFIG.hero.headlineLines[0]}</span>
               <span className="block">{SITE_CONFIG.hero.headlineLines[1]}</span>
               <span className="block text-accent">
                 {SITE_CONFIG.hero.headlineLines[2]}
               </span>
             </h1>
-          </div>
-
-          <div className="hero-stagger space-y-6 lg:col-span-4 lg:pb-2">
-            <p className="max-w-[40ch] text-base leading-relaxed text-ink-muted md:text-lg">
+            <p className="hero-stagger mt-6 max-w-[48ch] text-base leading-relaxed text-ink-muted md:text-lg">
               {SITE_CONFIG.hero.subcopy}
             </p>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="hero-stagger mt-7 flex flex-wrap items-center gap-3">
               <OpenInquiryButton className="group pressable inline-flex min-h-[52px] shrink-0 items-center gap-2 whitespace-nowrap rounded-[6px] bg-accent px-6 text-sm font-semibold text-accent-ink hover:opacity-90">
                 <span>{SITE_CONFIG.hero.primaryCta.label}</span>
                 <ArrowRight
@@ -298,10 +297,70 @@ export function HeroWebGL() {
               </OpenInquiryButton>
               <Link
                 href={SITE_CONFIG.hero.secondaryCta.href}
-                className="pressable inline-flex min-h-[52px] shrink-0 items-center gap-2 whitespace-nowrap rounded-[6px] border border-line-strong bg-surface/80 px-6 text-sm font-medium text-ink hover:border-accent"
+                className="pressable inline-flex min-h-[52px] shrink-0 items-center gap-2 whitespace-nowrap rounded-[6px] border border-line-strong bg-surface/85 px-6 text-sm font-medium text-ink hover:border-accent"
               >
                 <span>{SITE_CONFIG.hero.secondaryCta.label}</span>
                 <ArrowDownRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Right: Editorial Visual Showcase Collage */}
+          <div className="hero-stagger lg:col-span-5">
+            <div className="grid grid-cols-12 gap-3 md:gap-4">
+              {/* Primary flagship showcase frame */}
+              <Link
+                href="/work/meridian-treasury-platform"
+                className="group col-span-12 block overflow-hidden rounded-[14px] border border-line bg-surface/90 p-2 shadow-[0_18px_40px_rgba(17,19,23,0.12)] transition-transform duration-300 ease-out hover:-translate-y-1 dark:shadow-[0_18px_44px_rgba(0,0,0,0.45)]"
+                aria-label="View Meridian Treasury case study"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-bg">
+                  <Image
+                    src="/images/hero-showcase.jpg"
+                    alt="Minimalist architectural design studio display showcasing Glode2Web flagship web craft"
+                    width={1600}
+                    height={1000}
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+              </Link>
+
+              {/* Secondary left shot */}
+              <Link
+                href="/work/volta-commerce-flagship"
+                className="group col-span-7 block overflow-hidden rounded-[14px] border border-line bg-surface/90 p-2 shadow-[0_14px_30px_rgba(17,19,23,0.1)] transition-transform duration-300 ease-out hover:-translate-y-1 dark:shadow-[0_14px_34px_rgba(0,0,0,0.4)]"
+                aria-label="View Volta Timepieces case study"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-bg">
+                  <Image
+                    src="/images/goadcy-promo-watch.jpg"
+                    alt="Luxury matte-black watch photographed in dark studio lighting with warm amber rim glow"
+                    width={800}
+                    height={500}
+                    sizes="(max-width: 1024px) 58vw, 24vw"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+              </Link>
+
+              {/* Secondary right shot */}
+              <Link
+                href="/work/kestrel-ui-system"
+                className="group col-span-5 block overflow-hidden rounded-[14px] border border-line bg-surface/90 p-2 shadow-[0_14px_30px_rgba(17,19,23,0.1)] transition-transform duration-300 ease-out hover:-translate-y-1 dark:shadow-[0_14px_34px_rgba(0,0,0,0.4)]"
+                aria-label="View Kestrel Design System case study"
+              >
+                <div className="relative aspect-[4/3] h-full w-full overflow-hidden rounded-[6px] bg-bg">
+                  <Image
+                    src="/images/work-kestrel.jpg"
+                    alt="Kestrel brand identity stationery flatlay with embossed paper and vermilion detail"
+                    width={600}
+                    height={450}
+                    sizes="(max-width: 1024px) 42vw, 16vw"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
               </Link>
             </div>
           </div>
