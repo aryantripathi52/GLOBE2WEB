@@ -67,28 +67,40 @@ export function HeroWebGL() {
     isDarkRef.current = resolvedTheme !== "light";
   }, [resolvedTheme]);
 
-  // GSAP staggered entrance
+  // GSAP staggered entrance (keep desktop identical; keep mobile LCP elements at opacity 1)
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
     if (prefersReduced || !heroRef.current) return;
 
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
     const ctx = gsap.context(() => {
-      gsap.from(".hero-stagger", {
-        y: 26,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.08,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-      });
+      if (isMobile) {
+        gsap.from(".hero-stagger", {
+          y: 18,
+          duration: 0.52,
+          stagger: 0.06,
+          ease: "power3.out",
+          clearProps: "transform",
+        });
+      } else {
+        gsap.from(".hero-stagger", {
+          y: 26,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        });
+      }
     }, heroRef);
 
     return () => ctx.revert();
   }, []);
 
   // Lightweight raw WebGL fragment shader loop with graceful CSS fallback
+  // Desktop starts immediately; mobile defers until idle so LCP paints unblocked
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -101,151 +113,207 @@ export function HeroWebGL() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const gl = canvas.getContext("webgl", {
-      alpha: false,
-      antialias: false,
-      powerPreference: "low-power",
-    });
-    if (!gl) {
-      setFallback(true);
-      return;
-    }
-
-    const compile = (type: number, source: string) => {
-      const shader = gl.createShader(type);
-      if (!shader) return null;
-      gl.shaderSource(shader, source);
-      gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-        gl.deleteShader(shader);
-        return null;
-      }
-      return shader;
-    };
-
-    const vs = compile(gl.VERTEX_SHADER, VERTEX_SHADER);
-    const fs = compile(gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
-    if (!vs || !fs) {
-      setFallback(true);
-      return;
-    }
-
-    const program = gl.createProgram();
-    if (!program) {
-      setFallback(true);
-      return;
-    }
-    gl.attachShader(program, vs);
-    gl.attachShader(program, fs);
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      setFallback(true);
-      return;
-    }
-    gl.useProgram(program);
-
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(
-      gl.ARRAY_BUFFER,
-      new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
-      gl.STATIC_DRAW,
-    );
-
-    const posLoc = gl.getAttribLocation(program, "a_position");
-    gl.enableVertexAttribArray(posLoc);
-    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
-
-    const uRes = gl.getUniformLocation(program, "u_resolution");
-    const uTime = gl.getUniformLocation(program, "u_time");
-    const uMouse = gl.getUniformLocation(program, "u_mouse");
-    const uBg = gl.getUniformLocation(program, "u_bg");
-    const uSurface = gl.getUniformLocation(program, "u_surface");
-    const uAccent = gl.getUniformLocation(program, "u_accent");
-
-    let targetMouse: [number, number] = [0.68, 0.65];
-    let currentMouse: [number, number] = [0.68, 0.65];
-    let curBg = hexToRgbTuple(isDarkRef.current ? "#0b0d10" : "#f7f5f0");
-    let curSurf = hexToRgbTuple(isDarkRef.current ? "#14171c" : "#efece4");
-    let curAcc = hexToRgbTuple(isDarkRef.current ? "#e8985a" : "#c96b2b");
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
-      const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-      }
-      gl.viewport(0, 0, w, h);
-    };
-
-    const onPointerMove = (e: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      targetMouse = [
-        (e.clientX - rect.left) / Math.max(rect.width, 1),
-        1 - (e.clientY - rect.top) / Math.max(rect.height, 1),
-      ];
-    };
-
-    resize();
-    window.addEventListener("resize", resize, { passive: true });
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    let disposed = false;
     let rafId = 0;
-    const start = performance.now();
+    let idleId: number | null = null;
+    let timeoutId: number | null = null;
+    let cleanupWebGL: (() => void) | null = null;
 
-    const lerpVec = (
-      a: [number, number, number],
-      b: [number, number, number],
-      f: number,
-    ): [number, number, number] => [
-      a[0] + (b[0] - a[0]) * f,
-      a[1] + (b[1] - a[1]) * f,
-      a[2] + (b[2] - a[2]) * f,
-    ];
+    const initWebGL = () => {
+      if (disposed) return;
 
-    const render = (now: number) => {
-      const elapsed = (now - start) / 1000;
-      currentMouse = [
-        currentMouse[0] + (targetMouse[0] - currentMouse[0]) * 0.05,
-        currentMouse[1] + (targetMouse[1] - currentMouse[1]) * 0.05,
+      const gl = canvas.getContext("webgl", {
+        alpha: false,
+        antialias: false,
+        powerPreference: "low-power",
+      });
+      if (!gl) {
+        setFallback(true);
+        return;
+      }
+
+      const compile = (type: number, source: string) => {
+        const shader = gl.createShader(type);
+        if (!shader) return null;
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          gl.deleteShader(shader);
+          return null;
+        }
+        return shader;
+      };
+
+      const vs = compile(gl.VERTEX_SHADER, VERTEX_SHADER);
+      const fs = compile(gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
+      if (!vs || !fs) {
+        setFallback(true);
+        return;
+      }
+
+      const program = gl.createProgram();
+      if (!program) {
+        setFallback(true);
+        return;
+      }
+      gl.attachShader(program, vs);
+      gl.attachShader(program, fs);
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        setFallback(true);
+        return;
+      }
+      gl.useProgram(program);
+
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+        gl.STATIC_DRAW,
+      );
+
+      const posLoc = gl.getAttribLocation(program, "a_position");
+      gl.enableVertexAttribArray(posLoc);
+      gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+      const uRes = gl.getUniformLocation(program, "u_resolution");
+      const uTime = gl.getUniformLocation(program, "u_time");
+      const uMouse = gl.getUniformLocation(program, "u_mouse");
+      const uBg = gl.getUniformLocation(program, "u_bg");
+      const uSurface = gl.getUniformLocation(program, "u_surface");
+      const uAccent = gl.getUniformLocation(program, "u_accent");
+
+      let targetMouse: [number, number] = [0.68, 0.65];
+      let currentMouse: [number, number] = [0.68, 0.65];
+      let curBg = hexToRgbTuple(isDarkRef.current ? "#0b0d10" : "#f7f5f0");
+      let curSurf = hexToRgbTuple(isDarkRef.current ? "#14171c" : "#efece4");
+      let curAcc = hexToRgbTuple(isDarkRef.current ? "#e8985a" : "#c96b2b");
+
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+        const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        gl.viewport(0, 0, w, h);
+      };
+
+      const onPointerMove = (e: PointerEvent) => {
+        const rect = canvas.getBoundingClientRect();
+        targetMouse = [
+          (e.clientX - rect.left) / Math.max(rect.width, 1),
+          1 - (e.clientY - rect.top) / Math.max(rect.height, 1),
+        ];
+      };
+
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+
+      const start = performance.now();
+      let revealed = !isMobile;
+
+      const lerpVec = (
+        a: [number, number, number],
+        b: [number, number, number],
+        f: number,
+      ): [number, number, number] => [
+        a[0] + (b[0] - a[0]) * f,
+        a[1] + (b[1] - a[1]) * f,
+        a[2] + (b[2] - a[2]) * f,
       ];
 
-      const dark = isDarkRef.current;
-      curBg = lerpVec(curBg, hexToRgbTuple(dark ? "#0b0d10" : "#f7f5f0"), 0.08);
-      curSurf = lerpVec(
-        curSurf,
-        hexToRgbTuple(dark ? "#14171c" : "#efece4"),
-        0.08,
-      );
-      curAcc = lerpVec(
-        curAcc,
-        hexToRgbTuple(dark ? "#e8985a" : "#c96b2b"),
-        0.08,
-      );
+      const render = (now: number) => {
+        if (disposed) return;
+        const elapsed = (now - start) / 1000;
+        currentMouse = [
+          currentMouse[0] + (targetMouse[0] - currentMouse[0]) * 0.05,
+          currentMouse[1] + (targetMouse[1] - currentMouse[1]) * 0.05,
+        ];
 
-      gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform1f(uTime, elapsed);
-      gl.uniform2f(uMouse, currentMouse[0], currentMouse[1]);
-      gl.uniform3f(uBg, curBg[0], curBg[1], curBg[2]);
-      gl.uniform3f(uSurface, curSurf[0], curSurf[1], curSurf[2]);
-      gl.uniform3f(uAccent, curAcc[0], curAcc[1], curAcc[2]);
+        const dark = isDarkRef.current;
+        curBg = lerpVec(
+          curBg,
+          hexToRgbTuple(dark ? "#0b0d10" : "#f7f5f0"),
+          0.08,
+        );
+        curSurf = lerpVec(
+          curSurf,
+          hexToRgbTuple(dark ? "#14171c" : "#efece4"),
+          0.08,
+        );
+        curAcc = lerpVec(
+          curAcc,
+          hexToRgbTuple(dark ? "#e8985a" : "#c96b2b"),
+          0.08,
+        );
 
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uTime, elapsed);
+        gl.uniform2f(uMouse, currentMouse[0], currentMouse[1]);
+        gl.uniform3f(uBg, curBg[0], curBg[1], curBg[2]);
+        gl.uniform3f(uSurface, curSurf[0], curSurf[1], curSurf[2]);
+        gl.uniform3f(uAccent, curAcc[0], curAcc[1], curAcc[2]);
+
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        if (!revealed) {
+          revealed = true;
+          canvas.style.opacity = "1";
+        }
+        rafId = window.requestAnimationFrame(render);
+      };
+
       rafId = window.requestAnimationFrame(render);
+
+      cleanupWebGL = () => {
+        window.cancelAnimationFrame(rafId);
+        window.removeEventListener("resize", resize);
+        window.removeEventListener("pointermove", onPointerMove);
+        gl.deleteBuffer(buffer);
+        gl.deleteProgram(program);
+        gl.deleteShader(vs);
+        gl.deleteShader(fs);
+      };
     };
 
-    rafId = window.requestAnimationFrame(render);
+    if (isMobile) {
+      canvas.style.opacity = "0";
+      canvas.style.transition = "opacity 420ms ease-out";
+      const win = window as Window & {
+        requestIdleCallback?: (
+          cb: IdleRequestCallback,
+          opts?: IdleRequestOptions,
+        ) => number;
+        cancelIdleCallback?: (id: number) => void;
+      };
+      if (typeof win.requestIdleCallback === "function") {
+        idleId = win.requestIdleCallback(initWebGL, { timeout: 1200 });
+      } else {
+        timeoutId = window.setTimeout(initWebGL, 220);
+      }
+    } else {
+      initWebGL();
+    }
 
     return () => {
+      disposed = true;
       window.cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("pointermove", onPointerMove);
-      gl.deleteBuffer(buffer);
-      gl.deleteProgram(program);
-      gl.deleteShader(vs);
-      gl.deleteShader(fs);
+      const win = window as Window & {
+        cancelIdleCallback?: (id: number) => void;
+      };
+      if (idleId !== null && typeof win.cancelIdleCallback === "function") {
+        win.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== null) {
+        window.clearTimeout(timeoutId);
+      }
+      if (cleanupWebGL) {
+        cleanupWebGL();
+      }
     };
   }, []);
 
@@ -253,9 +321,7 @@ export function HeroWebGL() {
     <section
       ref={heroRef}
       aria-label="Hero showcase"
-      className={`relative flex min-h-[100svh] items-end overflow-hidden border-b border-line pb-14 pt-28 md:pb-20 ${
-        fallback ? "hero-fallback-light dark:hero-fallback-dark" : "bg-bg"
-      }`}
+      className="hero-fallback-light dark:hero-fallback-dark relative flex min-h-[100svh] items-end overflow-hidden border-b border-line pb-14 pt-28 md:pb-20"
     >
       {!fallback ? (
         <canvas

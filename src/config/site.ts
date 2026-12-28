@@ -40,7 +40,7 @@ export const SITE_CONFIG = {
   legalName: "Glode2Web Studio",
   tagline: "Glow. Code. Web.",
   meaning: "Glow + Code → Web",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://glode2web.xyz",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.glode2web.xyz",
   email: "hello@glode2web.xyz",
   instagram: "@glode2web",
   instagramUrl: "https://instagram.com/glode2web",

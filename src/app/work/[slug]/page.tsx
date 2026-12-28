@@ -8,6 +8,7 @@ import {
   absoluteUrl,
   buildBreadcrumbSchema,
   buildPageMetadata,
+  getSiteUrl,
 } from "@/lib/seo";
 import { OpenInquiryButton } from "@/components/inquiry-provider";
 
@@ -31,15 +32,28 @@ export async function generateMetadata({
     rawTitle.length <= 60
       ? rawTitle
       : `${project.title} Case Study | ${SITE_CONFIG.brand}`;
-  const rawDesc = `${project.summary} Achieved ${project.metric} with UI/UX Glow and Next.js Code by ${SITE_CONFIG.brand}.`;
+  const fullDesc = `${project.summary} Achieved ${project.metric} with ${SITE_CONFIG.brand}.`;
+  const fallbackDesc = `${project.summary} Built by ${SITE_CONFIG.brand}.`;
+  const candidate =
+    fullDesc.length <= 160
+      ? fullDesc
+      : fallbackDesc.length <= 160
+        ? fallbackDesc
+        : project.summary;
   const description =
-    rawDesc.length > 160 ? `${rawDesc.slice(0, 157).trimEnd()}...` : rawDesc;
+    candidate.length <= 160
+      ? candidate
+      : `${candidate.slice(0, candidate.lastIndexOf(" ", 157)).trimEnd()}…`;
 
   return buildPageMetadata({
     title,
     description,
     path: `/work/${project.slug}`,
     type: "article",
+    image: project.image,
+    imageAlt: project.imageAlt,
+    imageWidth: project.width,
+    imageHeight: project.height,
   });
 }
 
@@ -61,10 +75,9 @@ export default async function CaseStudyPage({ params }: WorkPageProps) {
         url: absoluteUrl(`/work/${project.slug}`),
         image: absoluteUrl(project.image),
         creator: {
-          "@type": "Organization",
-          name: SITE_CONFIG.brand,
-          url: absoluteUrl("/"),
+          "@id": `${getSiteUrl()}/#organization`,
         },
+        inLanguage: "en-US",
       },
       buildBreadcrumbSchema([
         { name: "Home", path: "/" },

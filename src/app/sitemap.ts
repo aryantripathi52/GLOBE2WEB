@@ -3,7 +3,7 @@ import { SITE_CONFIG } from "@/config/site";
 import { absoluteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date("2026-12-27");
+  const now = new Date("2026-12-29");
 
   const coreRoutes: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), lastModified: now, changeFrequency: "weekly", priority: 1.0 },

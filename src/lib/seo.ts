@@ -5,7 +5,7 @@ export function getSiteUrl(): string {
   const raw = (
     process.env.NEXT_PUBLIC_SITE_URL ||
     SITE_CONFIG.url ||
-    "https://glode2web.xyz"
+    "https://www.glode2web.xyz"
   ).trim();
   const normalized = raw.replace(/\/+$/, "");
   if (normalized.startsWith("http://") && !normalized.includes("localhost")) {
@@ -27,6 +27,8 @@ interface PageMetaOptions {
   type?: "website" | "article";
   image?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
 }
 
 export function buildPageMetadata({
@@ -36,10 +38,17 @@ export function buildPageMetadata({
   type = "website",
   image = "/opengraph-image",
   imageAlt = "Glode2Web — Glow + Code Web Design & Engineering Studio",
+  imageWidth = 1200,
+  imageHeight = 630,
 }: PageMetaOptions): Metadata {
   const canonical = path.startsWith("/") ? path : `/${path}`;
   const fullUrl = absoluteUrl(canonical);
   const fullImage = image.startsWith("https://") ? image : absoluteUrl(image);
+  const twitterImage = image.startsWith("https://")
+    ? image
+    : image === "/opengraph-image"
+      ? absoluteUrl("/twitter-image")
+      : fullImage;
 
   return {
     title: { absolute: title },
@@ -66,8 +75,8 @@ export function buildPageMetadata({
       images: [
         {
           url: fullImage,
-          width: 1200,
-          height: 630,
+          width: imageWidth,
+          height: imageHeight,
           alt: imageAlt,
         },
       ],
@@ -76,7 +85,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [image.startsWith("https://") ? image : absoluteUrl("/twitter-image")],
+      images: [{ url: twitterImage, alt: imageAlt }],
     },
   };
 }

@@ -80,7 +80,15 @@ const organizationSchema = {
       description: SITE_CONFIG.seo.description,
       logo: absoluteUrl(SITE_CONFIG.logo),
       image: absoluteUrl("/opengraph-image"),
-      sameAs: SITE_CONFIG.socials.map((s) => s.href),
+      sameAs: SITE_CONFIG.socials
+        .map((s) => s.href)
+        .filter((href) => {
+          try {
+            return new URL(href).pathname.replace(/\//g, "").length > 0;
+          } catch {
+            return false;
+          }
+        }),
     },
     {
       "@type": "WebSite",
